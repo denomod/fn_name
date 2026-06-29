@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std/testing/asserts.ts";
+import { assertEquals } from "jsr:@std/assert@^1.0.0";
 
 import name from "./mod.ts";
 
@@ -26,10 +26,10 @@ Deno.test({
 });
 
 Deno.test({
-  name: "can be overriden using displayName",
+  name: "can be overridden using displayName",
   fn(): void {
     const a = function bar() {};
-    (a as any).displayName = "bro";
+    (a as { displayName?: string }).displayName = "bro";
     assertEquals(name(a), "bro");
   },
 });
@@ -37,10 +37,9 @@ Deno.test({
 Deno.test({
   name: "works with constructed instances",
   fn(): void {
-    interface Bar {}
     function Bar() {}
-    const foo: Bar = new (<any> Bar)();
-    assertEquals(name(foo as Function), "Bar");
+    const foo = new (Bar as unknown as new () => object)();
+    assertEquals(name(foo), "Bar");
   },
 });
 
@@ -54,7 +53,7 @@ Deno.test({
 Deno.test({
   name: "returns the className if we were not given a function",
   fn(): void {
-    assertEquals(name(("string" as unknown) as StringConstructor), "String");
+    assertEquals(name("string"), "String");
   },
 });
 
@@ -65,7 +64,7 @@ Deno.test({
 let asyncfn = true;
 try {
   new Function("return async function hello() {}")();
-} catch (e) {
+} catch {
   asyncfn = false;
 }
 
@@ -86,13 +85,13 @@ if (asyncfn) {
 let generators = true;
 try {
   new Function("return function* generator() {}")();
-} catch (e) {
+} catch {
   generators = false;
 }
 
 if (generators) {
   Deno.test({
-    name: "detecs the name of a generator",
+    name: "detects the name of a generator",
     fn(): void {
       const fn = new Function("return function* hello() {}")();
       assertEquals(name(fn), "hello");

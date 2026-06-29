@@ -3,7 +3,7 @@
 [![tag](https://img.shields.io/github/release/denomod/fn_name)](https://github.com/denomod/fn_name/releases)
 [![Build Status](https://github.com/denomod/fn_name/workflows/ci/badge.svg?branch=master)](https://github.com/denomod/fn_name/actions)
 [![license](https://img.shields.io/github/license/denomod/fn_name)](https://github.com/denomod/fn_name/blob/master/LICENSE)
-[![](https://img.shields.io/badge/deno-v0.26.0-green.svg)](https://github.com/denoland/deno)
+[![](https://img.shields.io/badge/deno-v2.x-green.svg)](https://deno.com/)
 
 Extract the name from a function.
 
@@ -13,20 +13,21 @@ Extract the name from a function.
 import name from "https://deno.land/x/fn_name/mod.ts";
 
 console.log(name(function foo() {})); // foo
-console.log(name(function() {})); // anonymous
+console.log(name(function () {})); // anonymous
 ```
 
 ## API
 
-### name(fn: Function): string
+### name(value: unknown): string
 
-Type: `Function`
+Type: `unknown`
 
 Extract names from functions.
 
 ### License
 
-[fn_name](https://github.com/denomod/fn_name) is released under the MIT License. See the bundled [LICENSE](./LICENSE) file for details.
+[fn_name](https://github.com/denomod/fn_name) is released under the MIT License.
+See the bundled [LICENSE](./LICENSE) file for details.
 
 ## Thanks
 
